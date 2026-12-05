@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchemeSathi | Government Scheme Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">✦</span> SchemeSathi</a>
+  <nav><a href="#explore">Explore schemes</a><a href="#match">Find my schemes</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR GUIDE TO PUBLIC BENEFITS</span>
+      <h1>Find government schemes made for <em>you.</em></h1>
+      <p>Explore public welfare programmes and discover schemes you may be eligible for with a few simple details.</p>
+      <div class="hero-actions"><a class="btn primary" href="#match">Check my eligibility <span>→</span></a><a class="text-link" href="#explore">Browse all schemes</a></div>
+      <div class="trust-line"><span>✓</span> Simple · Free to explore · Official links</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div><div class="art-card card-one"><span>✦</span><b>Education</b><small>Scholarship support</small></div>
+      <div class="art-card card-two"><span>⌂</span><b>Health</b><small>Family protection</small></div>
+      <div class="art-card card-three"><span>₹</span><b>Livelihood</b><small>Financial assistance</small></div>
+      <div class="art-circle">भारत<br><small>FOR EVERYONE</small></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><b>01</b><span>Search in one place</span></div><div><b>02</b><span>Check indicative matches</span></div><div><b>03</b><span>Visit official portals</span></div>
+  </section>
+
+  <section class="section" id="match">
+    <div class="section-heading"><div><span class="eyebrow">PERSONALISED DISCOVERY</span><h2>Find schemes you may qualify for</h2><p>Enter basic details to see indicative matches. No account required.</p></div></div>
+    <form id="eligibilityForm" class="profile-form">
+      <label>Age <input type="number" name="age" min="0" max="120" placeholder="e.g. 22" required></label>
+      <label>Annual family income (₹) <input type="number" name="income" min="0" placeholder="e.g. 200000" required></label>
+      <label>State / UT <select name="state" required><option value="">Select state</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Uttar Pradesh</option><option>Gujarat</option><option>Rajasthan</option><option>Other</option></select></label>
+      <label>Gender <select name="gender"><option>Any</option><option>Female</option><option>Male</option></select></label>
+      <label>Occupation <select name="occupation"><option>Any</option><option>Student</option><option>Farmer</option><option>Self-employed</option><option>Business owner</option><option>Homemaker</option><option>Artisan</option></select></label>
+      <label>Social category <select name="social_category"><option>Any</option><option>SC</option><option>ST</option><option>OBC</option><option>General</option></select></label>
+      <button class="btn primary full" type="submit">Find matching schemes <span>→</span></button>
+    </form>
+    <div id="recommendationResult" class="results hidden" aria-live="polite"></div>
+  </section>
+
+  <section class="section explore" id="explore">
+    <div class="section-heading split"><div><span class="eyebrow">SCHEME DIRECTORY</span><h2>Explore opportunities</h2><p>Search across categories to find support that fits your needs.</p></div><span class="count" id="schemeCount">Loading schemes…</span></div>
+    <div class="filters"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search schemes, benefits or keywords…"></div><select id="categoryFilter"><option>All</option><option>Education</option><option>Agriculture</option><option>Business</option><option>Women & Family</option><option>Health</option><option>Pension</option><option>Skill & Employment</option></select></div>
+    <div id="schemeGrid" class="scheme-grid"><p>Loading scheme directory…</p></div>
+  </section>
+  <section class="notice"><b>Important:</b> SchemeSathi is an educational capstone demo, not a government website. Matches are indicative only. Eligibility and benefits can change; confirm details with the official portal or relevant department before applying.</section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-icon">✦</span> SchemeSathi</a><span>Capstone project · Made to make discovery simpler</span></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
